@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>WasteZero — Settings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<style>
+:root{
+  --bg: #0b1220; --panel: #0f172a; --soft: #111a2e; --text: #e5e7eb; --muted: #94a3b8;
+  --brand: #22c55e; --brand-2:#14b8a6; --ring: rgba(34,197,94,.35); --shadow: 0 10px 25px rgba(2,6,23,.45), inset 0 1px 0 rgba(255,255,255,.03);
+  --radius:16px; --radius-lg:22px;
+}
+.light{--bg:#f6f7fb; --panel:#fff; --soft:#f3f6ff; --text:#0b1220; --muted:#5b667a; --shadow:0 20px 40px rgba(2,6,23,.06), inset 0 1px 0 rgba(255,255,255,.9); --ring: rgba(20,184,166,.25);}
+*{box-sizing:border-box;}
+body{margin:0; font-family:'Inter',sans-serif; background:var(--bg); color:var(--text);}
+.wrapper{display:flex; min-height:100vh;}
+
+/* SIDEBAR (same as dashboard) */
+.sidebar{width:280px; background:var(--panel); display:flex; flex-direction:column; border-radius:var(--radius-lg); box-shadow:var(--shadow); padding:18px; position:sticky; top:18px;}
+.brand{display:flex; align-items:center; gap:12px; margin-bottom:24px;}
+.brand .logo{width:40px; aspect-ratio:1; border-radius:12px; display:grid; place-items:center; background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#fff; font-weight:800;}
+.brand h1{margin:0; font-size:18px;} .brand small{display:block; color:var(--muted); margin-top:2px;}
+.nav a{display:flex; align-items:center; gap:12px; padding:12px 14px; color:var(--text); border-radius:12px; text-decoration:none; font-weight:500; border:1px solid transparent; margin-bottom:6px; transition:.2s;}
+.nav a i{width:22px; text-align:center; opacity:.9;}
+.nav a:hover{background:linear-gradient(180deg, rgba(255,255,255,.05), transparent); border-color:rgba(148,163,184,.15); transform:translateX(2px);}
+.nav a.active{background:linear-gradient(180deg, rgba(34,197,94,.15), rgba(20,184,166,.12)); border-color:var(--ring);}
+.sidebar-footer{margin-top:auto; display:flex; gap:10px;}
+.sidebar-footer button,.chip{flex:1; display:flex; gap:10px; align-items:center; justify-content:center; padding:10px 12px; border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); color:var(--text); border:1px solid rgba(148,163,184,.18); cursor:pointer; transition:.2s;}
+.sidebar-footer button:hover,.chip:hover{transform:translateY(-2px);}
+
+/* MAIN CONTENT */
+.main{flex:1; padding:18px; display:grid; grid-template-columns:1fr; gap:18px;}
+.panel{border-radius:var(--radius-lg); background:var(--panel); box-shadow:var(--shadow); padding:16px;}
+.panel-header{display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;}
+.panel-title{font-weight:700; font-size:16px;}
+.setting-item{display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px dashed rgba(148,163,184,.15);}
+.setting-item:last-child{border:none;}
+.toggle-switch{position:relative; width:50px; height:24px;}
+.toggle-switch input{opacity:0; width:0; height:0;}
+.slider{position:absolute; cursor:pointer; top:0; left:0; right:0; bottom:0; background:#ccc; transition:.4s; border-radius:24px;}
+.slider:before{position:absolute; content:""; height:18px; width:18px; left:3px; bottom:3px; background:white; transition:.4s; border-radius:50%;}
+input:checked + .slider{background:var(--brand);}
+input:checked + .slider:before{transform:translateX(26px);}
+.btn{padding:10px 12px; border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); border:1px solid rgba(148,163,184,.18); color:var(--text); cursor:pointer; transition:.2s;}
+.btn:hover{transform:translateY(-2px); box-shadow:0 8px 18px rgba(18,139,63,.25);}
+.btn.primary{background:linear-gradient(135deg, var(--brand), var(--brand-2)); color:#fff; border:0;}
+.list{margin-top:12px;} .list-item{display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px dashed rgba(148,163,184,.15);}
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">WZ</div>
+      <div><h1>WasteZero</h1><small>Smart Waste & Recycling</small></div>
+    </div>
+    <nav class="nav">
+      <a href="dash1.html"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+      <a href="pick1.html"><i class="fa-solid fa-truck"></i> Pickup Requests</a>
+      <a href="stats1.html"><i class="fa-solid fa-recycle"></i> Recycling Stats</a>
+      <a href="user1.html"><i class="fa-solid fa-users"></i> Users</a>
+      <a href="set1.html" class="active"><i class="fa-solid fa-gear"></i> Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="help.html" class="chip"><i class="fa-solid fa-circle-info"></i> Help</a>
+      <button id="themeToggle" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+    <section class="panel">
+      <div class="panel-header"><div class="panel-title">Account Settings</div></div>
+      <div class="setting-item">
+        <span>Enable Notifications</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="notifToggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="setting-item">
+        <span>Language</span>
+        <select id="langSelect">
+          <option value="en">English</option>
+          <option value="hi">Hindi</option>
+          <option value="bn">Bengali</option>
+        </select>
+      </div>
+      <div class="setting-item">
+        <span>Change Password</span>
+        <button class="btn primary" id="changePassBtn">Change</button>
+      </div>
+      <div class="setting-item">
+        <span>Delete Account</span>
+        <button class="btn" id="deleteBtn">Delete</button>
+      </div>
+      <button class="btn primary" id="saveSettingsBtn" style="margin-top:12px;">Save Changes</button>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header"><div class="panel-title">Admin Users</div></div>
+      <div class="list" id="adminList"></div>
+      <div style="margin-top:12px;">
+        <input type="text" id="newAdminName" placeholder="Admin Name" style="padding:6px; border-radius:8px; margin-right:6px;">
+        <button class="btn primary" id="addAdminBtn">Add New Admin</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  // Theme toggle
+  const themeToggle = document.getElementById('themeToggle');
+  const applyTheme = mode=>{
+    if(mode==='light'){ document.body.classList.add('light'); }
+    else{ document.body.classList.remove('light'); }
+    localStorage.setItem('wz-theme', mode);
+    themeToggle.innerHTML = mode==='light'?'<i class="fa-solid fa-moon"></i>':'<i class="fa-solid fa-sun"></i>';
+  };
+  const storedTheme = localStorage.getItem('wz-theme');
+  applyTheme(storedTheme || (window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
+  themeToggle.addEventListener('click',()=>applyTheme(document.body.classList.contains('light')?'dark':'light'));
+
+  // Settings functionality
+  const notifToggle = document.getElementById('notifToggle');
+  const langSelect = document.getElementById('langSelect');
+  const adminList = document.getElementById('adminList');
+  const saveBtn = document.getElementById('saveSettingsBtn');
+  const changePassBtn = document.getElementById('changePassBtn');
+  const deleteBtn = document.getElementById('deleteBtn');
+  const addAdminBtn = document.getElementById('addAdminBtn');
+  const newAdminInput = document.getElementById('newAdminName');
+
+  notifToggle.checked = localStorage.getItem('wz-notif')==='true';
+  langSelect.value = localStorage.getItem('wz-lang') || 'en';
+  let admins = JSON.parse(localStorage.getItem('wz-admins'))||['Admin1','Admin2'];
+  function renderAdmins(){
+    adminList.innerHTML = admins.map((a,i)=>`<div class="list-item">${a}<button class="btn" onclick="removeAdmin(${i})"><i class="fa-solid fa-trash"></i></button></div>`).join('');
+  }
+  renderAdmins();
+  function removeAdmin(idx){ admins.splice(idx,1); renderAdmins(); }
+
+  saveBtn.addEventListener('click', ()=>{
+    localStorage.setItem('wz-notif', notifToggle.checked);
+    localStorage.setItem('wz-lang', langSelect.value);
+    localStorage.setItem('wz-admins', JSON.stringify(admins));
+    alert('Settings saved successfully!');
+  });
+
+  changePassBtn.addEventListener('click', ()=>{
+    const pass = prompt('Enter new password:');
+    if(pass && pass.length>=6) alert('Password changed successfully!');
+    else if(pass) alert('Password must be at least 6 characters.');
+  });
+
+  deleteBtn.addEventListener('click', ()=>{
+    if(confirm('Are you sure you want to delete your account?')) alert('Account deleted!');
+  });
+
+  addAdminBtn.addEventListener('click', ()=>{
+    const name = newAdminInput.value.trim();
+    if(name){ admins.push(name); renderAdmins(); newAdminInput.value=''; }
+    else alert('Please enter a valid name.');
+  });
+</script>
+</body>
+</html>

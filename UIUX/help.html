@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WasteZero — Help</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1"></script>
+  <style>
+    :root{
+      --bg: #0b1220; --panel: #0f172a; --soft: #111a2e; --text: #e5e7eb; --muted: #94a3b8;
+      --brand: #22c55e; --brand-2:#14b8a6; --ring: rgba(34,197,94,.35);
+      --shadow: 0 10px 25px rgba(2,6,23,.45), inset 0 1px 0 rgba(255,255,255,.03);
+      --radius: 16px; --radius-lg: 22px; --blur: saturate(160%) blur(6px);
+      --card-gradient: radial-gradient(1200px 400px at 10% -10%, rgba(34,197,94,.18),rgba(20,184,166,.12) 25%, transparent 50%),
+                        linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+    }
+    .light{
+      --bg:#f6f7fb; --panel:#ffffff; --soft:#f3f6ff; --text:#0b1220; --muted:#5b667a;
+      --shadow:0 20px 40px rgba(2,6,23,.06), inset 0 1px 0 rgba(255,255,255,.9);
+      --ring: rgba(20,184,166,.25);
+      --card-gradient: radial-gradient(900px 300px at 0% -10%, rgba(34,197,94,.10),rgba(20,184,166,.06) 35%, transparent 60%),
+                       linear-gradient(180deg, rgba(255,255,255,1), rgba(255,255,255,.92));
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:'Inter',system-ui,Segoe UI,Roboto,Arial,Helvetica,sans-serif;
+      background:var(--bg); color:var(--text);
+      display:grid; grid-template-columns: 280px 1fr; grid-template-rows: 72px 1fr;
+      grid-template-areas: "sidebar header" "sidebar main"; gap:18px; padding:18px;
+      background-image:
+        radial-gradient(600px 200px at 80% -10%, rgba(34,197,94,.15), transparent 40%),
+        radial-gradient(800px 300px at -10% 10%, rgba(20,184,166,.12), transparent 45%),
+        radial-gradient(1000px 500px at 100% 120%, rgba(255,255,255,.06), transparent 60%);
+    }
+    .faq-section div:hover,
+.contact-section ul li:hover {
+  background: var(--soft);
+  padding: 10px 12px;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+  cursor: default;
+}
+
+.faq-section strong,
+.contact-section ul li strong {
+  color: var(--brand);
+}
+
+    /* Sidebar, nav, header, buttons, responsive styles – keep identical to dashboard */
+    .sidebar{grid-area:sidebar; position:sticky; top:18px; height:calc(100dvh - 36px);
+      border-radius:var(--radius-lg); background:var(--panel); box-shadow:var(--shadow);
+      overflow:hidden; display:flex; flex-direction:column;
+    }
+    .brand{display:flex; align-items:center; gap:12px; padding:18px 18px 8px 18px; border-bottom:1px solid rgba(148,163,184,.08)}
+    .brand .logo{width:40px; aspect-ratio:1; border-radius:12px;
+      display:grid; place-items:center; background:linear-gradient(135deg, var(--brand), var(--brand-2));
+      color:white; font-weight:800; box-shadow:0 10px 20px rgba(20,184,166,.35);
+    }
+    .brand h1{font-size:18px; letter-spacing:.3px; margin:0}
+    .brand small{display:block; color:var(--muted); margin-top:2px}
+    .nav{padding:12px}
+    .nav a{display:flex; align-items:center; gap:12px; padding:12px 14px;
+      color:var(--text); border-radius:12px; text-decoration:none; font-weight:500;
+      border:1px solid transparent; transition:.2s ease; position:relative}
+    .nav a i{width:22px; text-align:center; opacity:.9}
+    .nav a:hover{background:linear-gradient(180deg, rgba(255,255,255,.05), transparent); border-color:rgba(148,163,184,.15)}
+    .nav a.active{background:linear-gradient(180deg, rgba(34,197,94,.15), rgba(20,184,166,.12));
+      border-color:rgba(34,197,94,.35); box-shadow:0 0 0 6px var(--ring) inset
+    }
+    .sidebar-footer{margin-top:auto; padding:14px 14px 16px; border-top:1px solid rgba(148,163,184,.08);
+      display:flex; gap:10px
+    }
+    .sidebar-footer button, .chip{flex:1; display:flex; gap:10px; align-items:center;
+      justify-content:center; padding:10px 12px; border-radius:12px;
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      color:var(--text); border:1px solid rgba(148,163,184,.18); cursor:pointer
+    }
+    .chip{justify-content:flex-start}
+    .btn{transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+      padding:10px 12px; border-radius:12px;
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      border:1px solid rgba(148,163,184,.18); color:var(--text); cursor:pointer;
+    }
+    .btn.primary{background:linear-gradient(135deg, var(--brand), var(--brand-2));
+      border:0; color:#fff; font-weight:600; box-shadow:0 12px 25px rgba(34,197,94,.35)
+    }
+    .header{grid-area:header; display:flex; align-items:center; gap:12px; padding:12px 16px;
+      border-radius:var(--radius-lg); background:var(--panel); box-shadow:var(--shadow)
+    }
+    .search{flex:1; display:flex; gap:10px; align-items:center;
+      background:var(--soft); padding:10px 12px; border-radius:12px; border:1px solid rgba(148,163,184,.18)
+    }
+    .search input{flex:1; background:transparent; border:0; outline:none; color:var(--text); font-size:14px}
+    .actions{display:flex; align-items:center; gap:10px}
+    .avatar{width:38px; height:38px; border-radius:50%;
+      border:2px solid rgba(255,255,255,.15); background:url('https://i.pravatar.cc/100?img=12') center/cover
+    }
+    .main{grid-area:main; display:grid; grid-template-columns:1fr; gap:18px}
+    .panel{border-radius:var(--radius-lg); background:var(--panel); box-shadow:var(--shadow); padding:24px}
+    @media (max-width:1200px){
+      body{grid-template-columns: 84px 1fr}
+      .brand h1, .brand small, .nav span{display:none}
+      .nav a{justify-content:center}
+    }
+    @media (max-width:640px){
+      body{grid-template-columns:1fr; grid-template-areas:"header" "main"; padding:12px}
+      .sidebar{position:fixed; inset:12px auto 12px 12px; width:86%; max-width:320px;
+        transform:translateX(-120%); transition:.25s ease}
+      .sidebar.open{transform:none; z-index:50}
+      .header{position:sticky; top:12px; z-index:40}
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo">WZ</div>
+      <div>
+        <h1>WasteZero</h1>
+        <small>Smart Waste & Recycling</small>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="dash1.html"><i class="fa-solid fa-gauge-high"></i> <span>Dashboard</span></a>
+      <a href="pick1.html"><i class="fa-solid fa-truck"></i> <span>Pickup Requests</span></a>
+      <a href="stats1.html"><i class="fa-solid fa-recycle"></i> <span>Recycling Stats</span></a>
+      <a href="user1.html"><i class="fa-solid fa-users"></i> <span>Users</span></a>
+      <a href="help.html" class="active"><i class="fa-solid fa-circle-info"></i> <span>Help</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="chip"><i class="fa-solid fa-circle-info"></i> Help</div>
+      <button id="themeToggle" class="btn" title="Toggle light/dark" aria-label="Toggle theme">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Header -->
+  <header class="header">
+    <button id="menuBtn" class="btn" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
+    <div class="search" role="search">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input type="text" placeholder="Search help topics…" aria-label="Search Help" />
+    </div>
+    <div class="actions">
+      <button class="btn" onclick="window.location.href='pick1.html'">
+        <i class="fa-solid fa-plus"></i> New Pickup
+      </button>
+      <button class="btn" title="Notifications"><i class="fa-regular fa-bell"></i></button>
+      <div class="avatar" title="Admin"></div>
+    </div>
+  </header>
+
+  <!-- Main Help Content -->
+  <main class="main">
+    <section class="panel">
+      <h2 style="margin-top: 0;">Help & Support</h2>
+      <p style="color: var(--muted); margin-bottom: 24px;">
+        Find answers to common questions or reach out for assistance.
+      </p>
+
+      <div class="faq-section">
+        <h3>Frequently Asked Questions</h3>
+        <div style="margin: 16px 0;">
+          <strong>💡 How do I schedule a pickup?</strong>
+          <p>You can schedule a pickup by navigating to the “Pickup Requests” page and clicking the “New Pickup” button.</p>
+        </div>
+        <div style="margin: 16px 0;">
+          <strong>🔐 How is my data protected?</strong>
+          <p>We use industry-standard encryption and secure protocols to safeguard your data.</p>
+        </div>
+        <div style="margin: 16px 0;">
+          <strong>📊 Where can I view recycling stats?</strong>
+          <p>Recycle statistics are on the “Recycling Stats” page, accessible via the sidebar.</p>
+        </div>
+      </div>
+
+      <hr style="margin: 32px 0; border: 0; height: 1px; background: rgba(148,163,184,.1);">
+
+      <div class="contact-section">
+        <h3>Need More Help?</h3>
+        <p>If your question isn’t covered here, please contact us:</p>
+        <ul style="line-height: 1.8;">
+          <li><strong>Email:</strong> support@wastezero.com</li>
+          <li><strong>Phone:</strong> +91 98765 43210</li>
+          <li><strong>Support Hours:</strong> Mon–Fri, 9:00 AM – 6:00 PM</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const applyTheme = (mode)=>{
+      if(mode==='light'){ document.body.classList.add('light'); }
+      else{ document.body.classList.remove('light'); }
+      localStorage.setItem('wz-theme', mode);
+      themeToggle.innerHTML = mode==='light' ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>';
+    };
+    const stored = localStorage.getItem('wz-theme');
+    applyTheme(stored || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light':'dark'));
+    themeToggle.addEventListener('click',()=>applyTheme(document.body.classList.contains('light')?'dark':'light'));
+
+    const sidebar = document.getElementById('sidebar');
+    document.getElementById('menuBtn').addEventListener('click', ()=> sidebar.classList.toggle('open'));
+  </script>
+</body>
+</html>

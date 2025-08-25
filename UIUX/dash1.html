@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WasteZero — Pro Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1"></script>
+  <style>
+    :root{
+      --bg: #0b1220;        
+      --panel: #0f172a;      
+      --soft: #111a2e;        
+      --text: #e5e7eb;       
+      --muted: #94a3b8;      
+      --brand: #22c55e;       
+      --brand-2:#14b8a6;      
+      --ring: rgba(34,197,94,.35);
+      --shadow: 0 10px 25px rgba(2,6,23,.45), inset 0 1px 0 rgba(255,255,255,.03);
+      --radius: 16px;
+      --radius-lg: 22px;
+      --blur: saturate(160%) blur(6px);
+      --card-gradient: radial-gradient(1200px 400px at 10% -10%, rgba(34,197,94,.18),rgba(20,184,166,.12) 25%, transparent 50%),
+                        linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+    }
+
+    /* Light theme */
+    .light{
+      --bg:#f6f7fb; --panel:#ffffff; --soft:#f3f6ff; --text:#0b1220; --muted:#5b667a;
+      --shadow:0 20px 40px rgba(2,6,23,.06), inset 0 1px 0 rgba(255,255,255,.9);
+      --ring: rgba(20,184,166,.25);
+      --card-gradient: radial-gradient(900px 300px at 0% -10%, rgba(34,197,94,.10),rgba(20,184,166,.06) 35%, transparent 60%),
+                       linear-gradient(180deg, rgba(255,255,255,1), rgba(255,255,255,.92));
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:'Inter',system-ui,Segoe UI,Roboto,Arial,Helvetica,sans-serif; background:var(--bg); color:var(--text);
+      display:grid; grid-template-columns: 280px 1fr; grid-template-rows: 72px 1fr; grid-template-areas:
+      "sidebar header" "sidebar main"; gap:18px; padding:18px; background-image:
+      radial-gradient(600px 200px at 80% -10%, rgba(34,197,94,.15), transparent 40%),
+      radial-gradient(800px 300px at -10% 10%, rgba(20,184,166,.12), transparent 45%),
+      radial-gradient(1000px 500px at 100% 120%, rgba(255,255,255,.06), transparent 60%);
+    }
+
+    /* Hover effects for cards */
+.card:hover {
+  transform: translateY(-4px);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 12px 30px rgba(34, 197, 94, 0.25), inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+/* Hover effect for quick actions */
+.qa:hover {
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  color: #fff;
+  transform: scale(1.03);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+/* Hover effect for table rows */
+.table tr:hover td {
+  background: rgba(34, 197, 94, 0.08) !important;
+}
+
+    /* Sidebar */
+    .sidebar{
+      grid-area:sidebar; position:sticky; top:18px; height:calc(100dvh - 36px); border-radius:var(--radius-lg);
+      background:var(--panel); box-shadow:var(--shadow); overflow:hidden; display:flex; flex-direction:column;
+    }
+    .brand{display:flex; align-items:center; gap:12px; padding:18px 18px 8px 18px; border-bottom:1px solid rgba(148,163,184,.08)}
+    .brand .logo{width:40px; aspect-ratio:1; border-radius:12px; display:grid; place-items:center; background:linear-gradient(135deg, var(--brand), var(--brand-2)); color:white; font-weight:800; box-shadow:0 10px 20px rgba(20,184,166,.35)}
+    .brand h1{font-size:18px; letter-spacing:.3px; margin:0}
+    .brand small{display:block; color:var(--muted); margin-top:2px}
+
+    .nav{padding:12px}
+    .nav a{display:flex; align-items:center; gap:12px; padding:12px 14px; color:var(--text); border-radius:12px; text-decoration:none; font-weight:500; border:1px solid transparent; transition:.2s ease; position:relative}
+    .nav a i{width:22px; text-align:center; opacity:.9}
+    .nav a:hover{background:linear-gradient(180deg, rgba(255,255,255,.05), transparent); border-color:rgba(148,163,184,.15)}
+    .nav a.active{background:linear-gradient(180deg, rgba(34,197,94,.15), rgba(20,184,166,.12)); border-color:rgba(34,197,94,.35); box-shadow:0 0 0 6px var(--ring) inset}
+
+    .sidebar-footer{margin-top:auto; padding:14px 14px 16px; border-top:1px solid rgba(148,163,184,.08); display:flex; gap:10px}
+    .sidebar-footer button, .chip{flex:1; display:flex; gap:10px; align-items:center; justify-content:center; padding:10px 12px; border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); color:var(--text); border:1px solid rgba(148,163,184,.18); cursor:pointer}
+    .chip{justify-content:flex-start}
+
+    /* --- Global Button Hover --- */
+.btn {
+  transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(18, 139, 63, 0.25);
+}
+
+/* --- Sidebar nav hover --- */
+.nav a {
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.nav a:hover {
+  background: linear-gradient(180deg, rgba(255,255,255,0.05), transparent);
+  border-color: rgba(148,163,184,0.15);
+  transform: translateX(2px);
+}
+
+/* --- Card hover --- */
+.card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(34, 197, 94, 0.3), inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+/* --- Quick action hover --- */
+.qa {
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.qa:hover {
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  color: #fff;
+  transform: scale(1.04);
+}
+
+/* --- Table row hover override --- */
+.table tr {
+  transition: background 0.2s ease;
+}
+.table tr:hover td {
+  background: rgba(34, 197, 94, 0.08) !important;
+}
+
+/* --- Export & View button subtle hover --- */
+.table .btn {
+  background: rgba(255,255,255,0.03);
+}
+.table .btn:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+
+    /* Header */
+    .header{
+      grid-area:header; display:flex; align-items:center; gap:12px; padding:12px 16px; border-radius:var(--radius-lg);
+      background:var(--panel); box-shadow:var(--shadow)
+    }
+    .search{flex:1; display:flex; gap:10px; align-items:center; background:var(--soft); padding:10px 12px; border-radius:12px; border:1px solid rgba(148,163,184,.18)}
+    .search input{flex:1; background:transparent; border:0; outline:none; color:var(--text); font-size:14px}
+    .actions{display:flex; align-items:center; gap:10px}
+    .btn{padding:10px 12px; border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); border:1px solid rgba(148,163,184,.18); color:var(--text); cursor:pointer}
+    .btn.primary{background:linear-gradient(135deg, var(--brand), var(--brand-2)); border:0; color:#fff; font-weight:600; box-shadow:0 12px 25px rgba(34,197,94,.35)}
+    .avatar{width:38px; height:38px; border-radius:50%; border:2px solid rgba(255,255,255,.15); background:url('https://i.pravatar.cc/100?img=12') center/cover}
+
+    /* Main grid */
+    .main{grid-area:main; display:grid; grid-template-columns: 1.1fr .9fr; grid-template-rows:auto auto 1fr; gap:18px}
+
+    .kpis{grid-column:1 / span 2; display:grid; grid-template-columns: repeat(4, minmax(220px,1fr)); gap:18px}
+    .card{position:relative; border-radius:var(--radius); background:var(--card-gradient); box-shadow:var(--shadow); padding:18px; overflow:hidden}
+    .card .label{color:var(--muted); font-size:12px; font-weight:600; letter-spacing:.4px; text-transform:uppercase}
+    .card .value{font-size:28px; font-weight:800; margin:6px 0 2px}
+    .trend{display:flex; align-items:center; gap:8px; font-size:12px}
+    .trend.up{color:#22c55e} .trend.down{color:#ef4444}
+    .spark{position:absolute; inset:auto 8px 8px auto; opacity:.15}
+
+    .panel{border-radius:var(--radius-lg); background:var(--panel); box-shadow:var(--shadow)}
+
+    .panel-header{display:flex; align-items:center; justify-content:space-between; padding:16px; border-bottom:1px solid rgba(148,163,184,.08)}
+    .panel-title{font-weight:700}
+
+    .charts{display:grid; grid-template-columns: 1fr 1fr; gap:18px}
+    .chart-wrap{padding:16px}
+
+    .table{padding:0 6px 10px 6px}
+    table{width:100%; border-collapse:collapse}
+    th,td{padding:14px 10px; text-align:left; border-bottom:1px dashed rgba(148,163,184,.15)}
+    th{font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.4px}
+    tr:hover td{background:rgba(148,163,184,.06)}
+    .status{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; font-size:12px; border:1px solid}
+    .status.success{color:#22c55e; border-color:rgba(34,197,94,.35); background:rgba(34,197,94,.08)}
+    .status.pending{color:#f59e0b; border-color:rgba(245,158,11,.35); background:rgba(245,158,11,.08)}
+    .status.failed{color:#ef4444; border-color:rgba(239,68,68,.35); background:rgba(239,68,68,.08)}
+
+    .quick-actions{display:grid; grid-template-columns: repeat(3, 1fr); gap:12px; padding:12px}
+    .qa{display:flex; align-items:center; gap:10px; padding:12px; border-radius:14px; background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); border:1px solid rgba(148,163,184,.12); cursor:pointer}
+
+    /* Responsive */
+    @media (max-width:1200px){
+      body{grid-template-columns: 84px 1fr}
+      .brand h1, .brand small, .nav span{display:none}
+      .nav a{justify-content:center}
+    }
+    @media (max-width:980px){
+      .main{grid-template-columns:1fr}
+      .kpis{grid-template-columns: repeat(2, 1fr)}
+      .charts{grid-template-columns:1fr}
+    }
+    @media (max-width:640px){
+      body{grid-template-columns:1fr; grid-template-areas:"header" "main"; padding:12px}
+      .sidebar{position:fixed; inset:12px auto 12px 12px; width:86%; max-width:320px; transform:translateX(-120%); transition:.25s ease}
+      .sidebar.open{transform:none; z-index:50}
+      .header{position:sticky; top:12px; z-index:40}
+      .kpis{grid-template-columns:1fr}
+    }
+
+    /* Tiny helper visuals */
+    .pulse{position:absolute; inset: -80px auto auto -40px; width:160px; height:160px; background:radial-gradient(circle, rgba(34,197,94,.18), transparent 60%); filter: blur(10px);}
+    .halo{position:absolute; inset:auto -80px -80px auto; width:200px; height:200px; background:radial-gradient(circle, rgba(20,184,166,.16), transparent 60%); filter: blur(10px)}
+  </style>
+</head>
+<body>
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo">WZ</div>
+      <div>
+        <h1>WasteZero</h1>
+        <small>Smart Waste & Recycling</small>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a href="dash1.html" class="active"><i class="fa-solid fa-gauge-high"></i> <span>Dashboard</span></a>
+      <a href="pick1.html"><i class="fa-solid fa-truck"></i> <span>Pickup Requests</span></a>
+      <a href="stats1.html"><i class="fa-solid fa-recycle"></i> <span>Recycling Stats</span></a>
+      <a href="user1.html"><i class="fa-solid fa-users"></i> <span>Users</span></a>
+      <a href="set1.html"><i class="fa-solid fa-gear"></i> <span>Settings</span></a>
+    </nav>
+
+    <div class="sidebar-footer">
+     <a href="help.html" class="chip"><i class="fa-solid fa-circle-info"></i> Help</a>
+      <button id="themeToggle" class="btn" title="Toggle light/dark" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+    </div>
+  </aside>
+
+  <!-- HEADER -->
+  <header class="header">
+    <button id="menuBtn" class="btn" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
+    <div class="search" role="search">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input type="text" placeholder="Search pickups, users, routes…" aria-label="Search" />
+    </div>
+    <div class="actions">
+      <button class="btn" id="addPickup"  onclick="window.location.href='pick1.html'"><i class="fa-solid fa-plus"></i> New Pickup</button>
+      <button class="btn" title="Notifications" aria-label="Notifications"><i class="fa-regular fa-bell"></i></button>
+      <div class="avatar" title="Admin"></div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main">
+    <!-- KPIs -->
+    <section class="kpis">
+      <article class="card">
+        <div class="pulse"></div>
+        <span class="label">Total Pickups</span>
+        <div class="value" id="kpiPickups">1,245</div>
+        <div class="trend up"><i class="fa-solid fa-arrow-trend-up"></i> +8.2% vs last month</div>
+        <canvas id="spark1" class="spark" width="120" height="34" aria-hidden="true"></canvas>
+      </article>
+      <article class="card">
+        <div class="pulse"></div>
+        <span class="label">Pending Requests</span>
+        <div class="value" id="kpiPending">87</div>
+        <div class="trend down"><i class="fa-solid fa-arrow-trend-down"></i> -3.1% this week</div>
+        <canvas id="spark2" class="spark" width="120" height="34" aria-hidden="true"></canvas>
+      </article>
+      <article class="card">
+        <div class="pulse"></div>
+        <span class="label">Recycled Waste (kg)</span>
+        <div class="value" id="kpiRecycled">9,320</div>
+        <div class="trend up"><i class="fa-solid fa-arrow-trend-up"></i> +12.4% YoY</div>
+        <canvas id="spark3" class="spark" width="120" height="34" aria-hidden="true"></canvas>
+      </article>
+      <article class="card">
+        <div class="halo"></div>
+        <span class="label">Active Users</span>
+        <div class="value" id="kpiUsers">452</div>
+        <div class="trend up"><i class="fa-solid fa-user-check"></i> 32 new today</div>
+        <canvas id="spark4" class="spark" width="120" height="34" aria-hidden="true"></canvas>
+      </article>
+    </section>
+
+    <!-- Charts Row -->
+    <section class="charts">
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Recycling Mix</div>
+          <div>
+            <button class="btn" id="mixFilter"><i class="fa-solid fa-filter"></i> Filter</button>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="mixChart" role="img" aria-label="Doughnut chart showing recycling composition"></canvas>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Weekly Pickups</div>
+          <div>
+            <button class="btn" id="weekSwitch"><i class="fa-regular fa-calendar"></i> Last 8 weeks</button>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="lineChart" role="img" aria-label="Line chart of weekly pickups"></canvas>
+        </div>
+      </section>
+    </section>
+
+    <!-- Table + Quick actions -->
+    <section class="panel" style="grid-column:1 / span 2">
+      <div class="panel-header">
+        <div class="panel-title">Recent Pickup Requests</div>
+        <div class="actions">
+          <button class="btn" id="exportCsv"><i class="fa-solid fa-file-export"></i> Export CSV</button>
+        </div>
+      </div>
+      <div class="quick-actions">
+        <div class="qa"><i class="fa-solid fa-route"></i> Optimize Routes</div>
+        <div class="qa"><i class="fa-solid fa-broom"></i> Mark as Collected</div>
+        <div class="qa"><i class="fa-solid fa-triangle-exclamation"></i> Flag Overflow</div>
+      </div>
+      <div class="table">
+        <table aria-describedby="recent pickups table">
+          <thead>
+            <tr>
+              <th>Request ID</th>
+              <th>Location</th>
+              <th>Waste Type</th>
+              <th>Weight (kg)</th>
+              <th>Scheduled</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="pickupRows">
+            <!-- JS injects rows -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // --- Theme ------------------------------------------------------------
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const applyTheme = (mode)=>{
+      if(mode==='light'){ document.body.classList.add('light'); }
+      else{ document.body.classList.remove('light'); }
+      localStorage.setItem('wz-theme', mode);
+      themeToggle.innerHTML = mode==='light' ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>';
+    };
+    const stored = localStorage.getItem('wz-theme');
+    applyTheme(stored || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light':'dark'));
+    themeToggle.addEventListener('click',()=>applyTheme(document.body.classList.contains('light')?'dark':'light'));
+
+    // --- Mobile sidebar toggle -------------------------------------------
+    const sidebar = document.getElementById('sidebar');
+    document.getElementById('menuBtn').addEventListener('click', ()=>{
+      sidebar.classList.toggle('open');
+    });
+
+    // --- Data (mock) ------------------------------------------------------
+    const mixData = {
+      labels: ['Plastic', 'Paper', 'Glass', 'Metal', 'E-waste', 'Food', 'Bio-waste'],
+      values: [3000, 2100, 1500, 1200, 1000, 900, 400]
+    };
+
+    const weekly = {
+      labels: ['Wk 1','Wk 2','Wk 3','Wk 4','Wk 5','Wk 6','Wk 7','Wk 8'],
+      pickups: [142, 173, 165, 182, 190, 201, 195, 212]
+    };
+
+    const rows = [
+      {id:'#PK-9812', loc:'Salt Lake, Kolkata', type:'Plastic', kg:42, time:'19 Aug, 10:00', status:'Pending'},
+      {id:'#PK-9811', loc:'New Town, Kolkata', type:'E-waste', kg:16, time:'19 Aug, 09:30', status:'Success'},
+      {id:'#PK-9805', loc:'Howrah', type:'Food', kg:64, time:'19 Aug, 08:45', status:'Pending'},
+      {id:'#PK-9799', loc:'Park Street', type:'Metal', kg:28, time:'18 Aug, 16:20', status:'Failed'},
+      {id:'#PK-9792', loc:'Behala', type:'Paper', kg:51, time:'18 Aug, 14:10', status:'Success'},
+      {id:'#PK-9788', loc:'Jadavpur', type:'Glass', kg:33, time:'18 Aug, 12:05', status:'Success'},
+      {id:'#PK-9781', loc:'Ballygunge', type:'Bio-waste', kg:22, time:'18 Aug, 09:10', status:'Pending'},
+    ];
+
+    // --- Helper to format numbers ----------------------------------------
+    const fmt = n => n.toLocaleString('en-IN');
+
+    // --- Inject table rows ------------------------------------------------
+    const tbody = document.getElementById('pickupRows');
+    function setBadge(status){
+      const map = { 'Success':'success', 'Pending':'pending', 'Failed':'failed' };
+      return `<span class="status ${map[status]}"><i class="fa-solid fa-circle"></i>${status}</span>`;
+    }
+    function renderRows(){
+      tbody.innerHTML = rows.map(r=>`
+        <tr>
+          <td>${r.id}</td>
+          <td>${r.loc}</td>
+          <td>${r.type}</td>
+          <td>${r.kg}</td>
+          <td>${r.time}</td>
+          <td>${setBadge(r.status)}</td>
+          <td><button class="btn" onclick="alert('Viewing ${r.id}')"><i class="fa-regular fa-eye"></i> View</button></td>
+        </tr>`).join('');
+    }
+    renderRows();
+
+    // --- Export CSV -------------------------------------------------------
+    document.getElementById('exportCsv').addEventListener('click', ()=>{
+      const headers = ['Request ID','Location','Waste Type','Weight (kg)','Scheduled','Status'];
+      const data = rows.map(r=>[r.id,r.loc,r.type,r.kg,r.time,r.status]);
+      const csv = [headers, ...data].map(r=>r.map(v=>`"${String(v).replaceAll('"','""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'wastezero-pickups.csv'; a.click(); URL.revokeObjectURL(url);
+    });
+
+    // --- Charts (Chart.js) -----------------------------------------------
+    const baseGrid = { color: 'rgba(148,163,184,.16)' };
+    const baseTicks = { color: getComputedStyle(document.body).getPropertyValue('--muted').trim() };
+
+    // Doughnut
+    const mixCtx = document.getElementById('mixChart');
+    const doughnut = new Chart(mixCtx, {
+      type:'doughnut',
+      data:{
+        labels: mixData.labels,
+        datasets:[{
+          data: mixData.values,
+          borderWidth: 2,
+          borderColor: 'rgba(255,255,255,.12)',
+          hoverBorderColor: 'rgba(255,255,255,.35)',
+          backgroundColor:[ '#34d399', '#a7f3d0', '#22c55e', '#10b981', '#99f6e4', '#2dd4bf', '#86efac' ]
+        }]
+      },
+      options:{
+        responsive:true, maintainAspectRatio:false, cutout:'62%',
+        plugins:{
+          legend:{ position:'bottom', labels:{ color: baseTicks.color, boxWidth:14, usePointStyle:true }},
+          tooltip:{ callbacks:{ label: (ctx)=>{
+            const total = ctx.dataset.data.reduce((a,b)=>a+b,0);
+            const val = ctx.raw; const pct = ((val/total)*100).toFixed(1);
+            return `${ctx.label}: ${fmt(val)} kg (${pct}%)`;
+          }}}
+        }
+      }
+    });
+
+    // Line
+    const lineCtx = document.getElementById('lineChart');
+    const line = new Chart(lineCtx, {
+      type:'line',
+      data:{
+        labels: weekly.labels,
+        datasets:[{
+          label:'Pickups', data: weekly.pickups,
+          borderWidth:2.5, tension:.35,
+          fill:true,
+          borderColor:'#22c55e', backgroundColor:'rgba(34,197,94,.15)', pointRadius:3.5, pointHoverRadius:6
+        }]
+      },
+      options:{
+        responsive:true, maintainAspectRatio:false,
+        scales:{
+          y:{ grid: baseGrid, ticks: baseTicks },
+          x:{ grid: {display:false}, ticks: baseTicks }
+        },
+        plugins:{ legend:{display:false} }
+      }
+    });
+
+    // Tiny sparkline-like charts on KPI cards
+    function spark(el, data){
+      return new Chart(el.getContext('2d'),{
+        type:'line', data:{ labels:data.map((_,i)=>i), datasets:[{ data, borderColor:'#22c55e', backgroundColor:'rgba(34,197,94,.2)', tension:.35, fill:true, borderWidth:1.6, pointRadius:0 }]},
+        options:{ responsive:false, plugins:{legend:{display:false}, tooltip:{enabled:false}}, scales:{x:{display:false}, y:{display:false}} }
+      });
+    }
+    spark(document.getElementById('spark1'), [40,42,41,45,48,51,55,60]);
+    spark(document.getElementById('spark2'), [95,94,92,90,91,89,88,87]);
+    spark(document.getElementById('spark3'), [680,700,720,760,800,840,880,930]);
+    spark(document.getElementById('spark4'), [380,392,401,410,420,435,446,452]);
+
+    // Re-render chart legend colors on theme change
+    const observeTheme = new MutationObserver(()=>{
+      const ticks = getComputedStyle(document.body).getPropertyValue('--muted').trim();
+      doughnut.options.plugins.legend.labels.color = ticks;
+      line.options.scales.x.ticks.color = ticks; line.options.scales.y.ticks.color = ticks;
+      doughnut.update(); line.update();
+    });
+    observeTheme.observe(document.body, {attributes:true, attributeFilter:['class']});
+
+    // Demo: add pickup button updates KPI + table
+    document.getElementById('addPickup').addEventListener('click', ()=>{
+      const id = '#PK-'+(9700 + Math.floor(Math.random()*200));
+      const now = new Date();
+      const row = { id, loc:'Dum Dum', type:'Plastic', kg: 20 + Math.floor(Math.random()*40), time: now.toLocaleString('en-IN', {day:'2-digit', month:'short'})+`, ${now.getHours()}:${String(now.getMinutes()).padStart(2,'0')}` , status:'Pending'};
+      rows.unshift(row); renderRows();
+      const total = parseInt(document.getElementById('kpiPickups').textContent.replace(/,/g,''))+1;
+      document.getElementById('kpiPickups').textContent = fmt(total);
+    });
+  </script>
+</body>
+</html>

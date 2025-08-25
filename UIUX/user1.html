@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>WasteZero — Users</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<style>
+:root{
+  --bg: #0b1220; --panel: #0f172a; --soft: #111a2e; --text: #e5e7eb; --muted: #94a3b8;
+  --brand: #22c55e; --brand-2:#14b8a6; --ring: rgba(34,197,94,.35); --shadow: 0 10px 25px rgba(2,6,23,.45), inset 0 1px 0 rgba(255,255,255,.03);
+  --radius: 16px; --radius-lg: 22px;
+}
+.light{--bg:#f6f7fb; --panel:#ffffff; --soft:#f3f6ff; --text:#0b1220; --muted:#5b667a; --shadow:0 20px 40px rgba(2,6,23,.06), inset 0 1px 0 rgba(255,255,255,.9); --ring: rgba(20,184,166,.25);}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0; font-family:'Inter',system-ui,Segoe UI,Roboto,Arial,Helvetica,sans-serif; background:var(--bg); color:var(--text);
+display:grid; grid-template-columns: 280px 1fr; grid-template-rows: 72px 1fr; grid-template-areas:
+"sidebar header" "sidebar main"; gap:18px; padding:18px;}
+.sidebar{grid-area:sidebar; position:sticky; top:18px; height:calc(100dvh - 36px); border-radius:var(--radius-lg);
+background:var(--panel); box-shadow:var(--shadow); overflow:hidden; display:flex; flex-direction:column;}
+.brand{display:flex; align-items:center; gap:12px; padding:18px 18px 8px 18px; border-bottom:1px solid rgba(148,163,184,.08);}
+.brand .logo{width:40px; aspect-ratio:1; border-radius:12px; display:grid; place-items:center; background:linear-gradient(135deg, var(--brand), var(--brand-2)); color:white; font-weight:800; box-shadow:0 10px 20px rgba(20,184,166,.35);}
+.brand h1{font-size:18px; letter-spacing:.3px; margin:0}
+.brand small{display:block; color:var(--muted); margin-top:2px}
+.nav{padding:12px}
+.nav a{display:flex; align-items:center; gap:12px; padding:12px 14px; color:var(--text); border-radius:12px; text-decoration:none; font-weight:500; border:1px solid transparent; transition:.2s ease; position:relative}
+.nav a i{width:22px; text-align:center; opacity:.9}
+.nav a:hover{background:linear-gradient(180deg, rgba(255,255,255,.05), transparent); border-color:rgba(148,163,184,.15)}
+.nav a.active{background:linear-gradient(180deg, rgba(34,197,94,.15), rgba(20,184,166,.12)); border-color:rgba(34,197,94,.35); box-shadow:0 0 0 6px var(--ring) inset}
+.sidebar-footer{margin-top:auto; padding:14px 14px 16px; border-top:1px solid rgba(148,163,184,.08); display:flex; gap:10px}
+.sidebar-footer button, .chip{flex:1; display:flex; gap:10px; align-items:center; justify-content:center; padding:10px 12px; border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); color:var(--text); border:1px solid rgba(148,163,184,.18); cursor:pointer}
+.chip{justify-content:flex-start}
+.header{grid-area:header; display:flex; align-items:center; gap:12px; padding:12px 16px; border-radius:var(--radius-lg); background:var(--panel); box-shadow:var(--shadow)}
+.search{flex:1; display:flex; gap:10px; align-items:center; background:var(--soft); padding:10px 12px; border-radius:12px; border:1px solid rgba(148,163,184,.18)}
+.search input{flex:1; background:transparent; border:0; outline:none; color:var(--text); font-size:14px}
+.actions{display:flex; align-items:center; gap:10px}
+.btn{padding:10px 12px; border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); border:1px solid rgba(148,163,184,.18); color:var(--text); cursor:pointer; transition:0.2s;}
+.btn.primary{background:linear-gradient(135deg, var(--brand), var(--brand-2)); border:0; color:#fff; font-weight:600; box-shadow:0 12px 25px rgba(34,197,94,.35)}
+.btn:hover{transform:scale(1.05); box-shadow:0 8px 20px rgba(34,197,94,.25);}
+.avatar{width:38px; height:38px; border-radius:50%; border:2px solid rgba(255,255,255,.15); background:url('https://i.pravatar.cc/100?img=12') center/cover; transition:0.2s;}
+.avatar:hover{transform:scale(1.1);}
+.main{grid-area:main; display:grid; grid-template-rows:auto 1fr; gap:18px}
+.panel{border-radius:var(--radius-lg); background:var(--panel); box-shadow:var(--shadow); padding:16px; overflow:auto}
+.panel-header{display:flex; align-items:center; justify-content:space-between; padding-bottom:12px; border-bottom:1px solid rgba(148,163,184,.08)}
+.panel-title{font-weight:700}
+.table{overflow-x:auto; margin-top:12px}
+table{width:100%; border-collapse:collapse}
+th,td{padding:12px 10px; text-align:left; border-bottom:1px dashed rgba(148,163,184,.15)}
+th{font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.4px}
+tr{transition:0.2s;}
+tr:hover{background:rgba(34,197,94,.08);}
+.status{display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; font-size:12px; border:1px solid; transition:0.2s;}
+.status.active{color:#22c55e; border-color:rgba(34,197,94,.35); background:rgba(34,197,94,.08)}
+.status.inactive{color:#ef4444; border-color:rgba(239,68,68,.35); background:rgba(239,68,68,.08)}
+.status.pending{color:#f59e0b; border-color:rgba(245,158,11,.35); background:rgba(245,158,11,.08)}
+.status:hover{transform:scale(1.1);}
+.table .btn{transition:0.2s; background:rgba(255,255,255,.03)}
+.table .btn:hover{background:rgba(255,255,255,.08); transform:scale(1.1);}
+.modal{position:fixed; inset:0; display:flex; justify-content:center; align-items:center; background:rgba(0,0,0,.5); visibility:hidden; opacity:0; transition:0.2s;}
+.modal.active{visibility:visible; opacity:1;}
+.modal-content{background:var(--panel); padding:20px; border-radius:var(--radius-lg); width:300px; box-shadow:var(--shadow)}
+.modal-content h3{margin-top:0}
+.modal-content label{display:block; margin-top:10px; font-size:14px}
+.modal-content input, .modal-content select{width:100%; padding:8px; margin-top:4px; border-radius:8px; border:1px solid rgba(148,163,184,.18); background:var(--soft); color:var(--text)}
+.modal-content button{margin-top:14px; width:100%}
+@media (max-width:1200px){body{grid-template-columns:84px 1fr}.brand h1,.brand small,.nav span{display:none}.nav a{justify-content:center}}
+@media (max-width:640px){body{grid-template-columns:1fr; grid-template-areas:"header" "main"; padding:12px}.sidebar{position:fixed; inset:12px auto 12px 12px; width:86%; max-width:320px; transform:translateX(-120%); transition:.25s ease}.sidebar.open{transform:none; z-index:50}.header{position:sticky; top:12px; z-index:40}}
+</style>
+</head>
+<body>
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="logo">WZ</div>
+    <div>
+      <h1>WasteZero</h1>
+      <small>Smart Waste & Recycling</small>
+    </div>
+  </div>
+  <nav class="nav">
+    <a href="dash1.html"><i class="fa-solid fa-gauge-high"></i> <span>Dashboard</span></a>
+    <a href="pick1.html"><i class="fa-solid fa-truck"></i> <span>Pickup Requests</span></a>
+    <a href="stats1.html"><i class="fa-solid fa-recycle"></i> <span>Recycling Stats</span></a>
+    <a href="user1.html" class="active"><i class="fa-solid fa-users"></i> <span>Users</span></a>
+    <a href="set1.html"><i class="fa-solid fa-gear"></i> <span>Settings</span></a>
+  </nav>
+  <div class="sidebar-footer">
+    <a href="help.html" class="chip"><i class="fa-solid fa-circle-info"></i> Help</a>
+    <button id="themeToggle" class="btn" title="Toggle light/dark" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+  </div>
+</aside>
+
+<!-- Header -->
+<header class="header">
+  <button id="menuBtn" class="btn"><i class="fa-solid fa-bars"></i></button>
+  <div class="search">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input type="text" placeholder="Search users…" id="userSearch">
+  </div>
+  <div class="actions">
+    <button class="btn primary" id="addUser"><i class="fa-solid fa-plus"></i> Add User</button>
+    <div class="avatar" title="Admin"></div>
+  </div>
+</header>
+
+<!-- Main -->
+<main class="main">
+  <section class="panel">
+    <div class="panel-header">
+      <div class="panel-title">All Users</div>
+    </div>
+    <div class="table">
+      <table aria-describedby="users table">
+        <thead>
+          <tr>
+            <th>Avatar</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="userRows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<!-- Modal -->
+<div class="modal" id="userModal">
+  <div class="modal-content">
+    <h3 id="modalTitle">Add User</h3>
+    <input type="hidden" id="userIndex">
+    <label>Name</label>
+    <input type="text" id="userName" placeholder="Enter name">
+    <label>Email</label>
+    <input type="email" id="userEmail" placeholder="Enter email">
+    <label>Role</label>
+    <select id="userRole">
+      <option value="Admin">Admin</option>
+      <option value="Collector">Collector</option>
+      <option value="User">User</option>
+    </select>
+    <label>Status</label>
+    <select id="userStatus">
+      <option value="Active">Active</option>
+      <option value="Inactive">Inactive</option>
+      <option value="Pending">Pending</option>
+    </select>
+    <button class="btn primary" id="saveUser">Save</button>
+    <button class="btn" id="cancelUser">Cancel</button>
+  </div>
+</div>
+
+<script>
+let users=[
+  {name:'Alice Johnson',email:'alice.j@example.com',role:'Admin',status:'Active',avatar:'https://i.pravatar.cc/40?img=1'},
+  {name:'Bob Smith',email:'bob.s@example.com',role:'Collector',status:'Pending',avatar:'https://i.pravatar.cc/40?img=2'},
+  {name:'Carol Lee',email:'carol.l@example.com',role:'User',status:'Inactive',avatar:'https://i.pravatar.cc/40?img=3'}
+];
+
+const tbody=document.getElementById('userRows');
+
+function setBadge(status){
+  const map={'Active':'active','Inactive':'inactive','Pending':'pending'};
+  return `<span class="status ${map[status]}"><i class="fa-solid fa-circle"></i>${status}</span>`;
+}
+
+function renderUsers(filter=''){
+  tbody.innerHTML=users.filter(u=>u.name.toLowerCase().includes(filter.toLowerCase()) || u.email.toLowerCase().includes(filter.toLowerCase()))
+    .map((u,i)=>`<tr>
+      <td><div class="avatar" style="background:url('${u.avatar}') center/cover;"></div></td>
+      <td>${u.name}</td>
+      <td>${u.email}</td>
+      <td>${u.role}</td>
+      <td>${setBadge(u.status)}</td>
+      <td>
+        <button class="btn" onclick="editUser(${i})"><i class="fa-solid fa-pen-to-square"></i></button>
+        <button class="btn" onclick="deleteUser(${i})"><i class="fa-solid fa-trash"></i></button>
+      </td>
+    </tr>`).join('');
+}
+
+renderUsers();
+document.getElementById('userSearch').addEventListener('input',(e)=>renderUsers(e.target.value));
+
+const modal=document.getElementById('userModal');
+const modalTitle=document.getElementById('modalTitle');
+const userIndexInput=document.getElementById('userIndex');
+const userNameInput=document.getElementById('userName');
+const userEmailInput=document.getElementById('userEmail');
+const userRoleInput=document.getElementById('userRole');
+const userStatusInput=document.getElementById('userStatus');
+
+document.getElementById('addUser').addEventListener('click',()=>{
+  modalTitle.textContent='Add User';
+  userIndexInput.value='';
+  userNameInput.value='';
+  userEmailInput.value='';
+  userRoleInput.value='User';
+  userStatusInput.value='Active';
+  modal.classList.add('active');
+});
+
+document.getElementById('cancelUser').addEventListener('click',()=>modal.classList.remove('active'));
+
+document.getElementById('saveUser').addEventListener('click',()=>{
+  const name=userNameInput.value.trim();
+  const email=userEmailInput.value.trim();
+  const role=userRoleInput.value;
+  const status=userStatusInput.value;
+  if(!name || !email){alert('Name and Email are required'); return;}
+  const avatar='https://i.pravatar.cc/40?img='+(Math.floor(Math.random()*70)+1);
+  const idx=userIndexInput.value;
+  if(idx===''){ // Add new
+    users.push({name,email,role,status,avatar});
+  }else{ // Edit
+    users[idx]={...users[idx],name,email,role,status};
+  }
+  renderUsers();
+  modal.classList.remove('active');
+});
+
+function editUser(i){
+  const u=users[i];
+  modalTitle.textContent='Edit User';
+  userIndexInput.value=i;
+  userNameInput.value=u.name;
+  userEmailInput.value=u.email;
+  userRoleInput.value=u.role;
+  userStatusInput.value=u.status;
+  modal.classList.add('active');
+}
+
+function deleteUser(i){
+  if(confirm('Are you sure you want to delete '+users[i].name+'?')){
+    users.splice(i,1);
+    renderUsers();
+  }
+}
+
+// Sidebar toggle
+const sidebar=document.getElementById('sidebar');
+document.getElementById('menuBtn').addEventListener('click',()=>{sidebar.classList.toggle('open');});
+
+// Theme toggle
+const themeToggle = document.getElementById('themeToggle');
+const applyTheme = (mode)=>{ if(mode==='light'){document.body.classList.add('light');}else{document.body.classList.remove('light');} localStorage.setItem('wz-theme',mode); themeToggle.innerHTML=mode==='light'?'<i class="fa-solid fa-moon"></i>':'<i class="fa-solid fa-sun"></i>';};
+const stored = localStorage.getItem('wz-theme');
+applyTheme(stored || (window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
+themeToggle.addEventListener('click',()=>applyTheme(document.body.classList.contains('light')?'dark':'light'));
+</script>
+</body>
+</html>
